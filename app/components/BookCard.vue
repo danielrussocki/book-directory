@@ -2,6 +2,7 @@
 import type { OpenLibraryDoc } from '~/types/openlibrary'
 /* components */
 import Card from '~/components/Card.vue';
+import Button from '~/components/Button.vue';
 
 const props = defineProps<{ doc: OpenLibraryDoc }>()
 
@@ -11,6 +12,10 @@ const coverUrl = computed(() => {
   if (!props.doc.cover_i) return null
   return `https://covers.openlibrary.org/b/id/${props.doc.cover_i}-M.jpg`
 })
+
+const clickHandler = async (key: string) => {
+  await navigateTo(key)
+}
 </script>
 
 <template>
@@ -40,6 +45,10 @@ const coverUrl = computed(() => {
 
         <div class="mt-2">
           <span class="inline-flex items-center gap-2 px-2 py-1 rounded-lg border border-solid border-gray-400 text-gray-500 text-xs"><code>{{ doc.key }}</code></span>
+        </div>
+
+        <div class="mt-2">
+          <a :href="doc.key" class="inline-block py-2 px-4 rounded-lg border border-solid cursor-pointer font-semibold transition-all select-none">Detalles</a>
         </div>
       </div>
     </div>
